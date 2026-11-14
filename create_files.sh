@@ -11,7 +11,13 @@ fi
 mkdir "${current_year}"
 test -d "${current_year}" && cd "${current_year}"
 first_day=1
-last_day=25
+last_day=
+# depuis 2025 on est passé à 12 jours au lieu de 25...
+if ((current_year >= 2025)); then
+	last_day=12
+else
+	last_day=25
+fi
 
 for i in $(seq "${first_day}" "${last_day}"); do
 	the_dir="day${i}"
