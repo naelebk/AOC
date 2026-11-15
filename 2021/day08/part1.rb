@@ -7,7 +7,7 @@ Utils.time {
   DAY = 8
   LEVEL = 1
 
-  input = Utils.read_lines('day08-input.txt')
+  input = Utils.read_csv('day08-sample-input.txt', '|').map { |(left,right)| [left.strip.split(' '), right.strip.split(' ')] }
   sum = 0
 
   #cookie = Utils.get_cookie
