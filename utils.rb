@@ -744,7 +744,7 @@ module Utils
     deltas = diagonal ? neighbors8(0, 0) : neighbors4(0, 0)
     deltas.each do |di, dj|
       ni, nj = i + di, j + dj
-      next unless in_bounds?(ni, nj, width, height)
+      next unless in_bounds?(ni, nj, height, width)
       yield ni, nj, grid[ni][nj]
     end
   end
