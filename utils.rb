@@ -1536,6 +1536,36 @@ module Utils
     paths
   end
 
+  # Trouve tous les chemins entre start et goal (DFS avec backtracking).
+  # rule decide si un voisin peut etre ajoute au chemin en cours : elle recoit
+  # (voisin, chemin_actuel) et renvoie vrai si on peut y aller. Par defaut, on ne
+  # repasse jamais par un noeud deja dans le chemin.
+  # Retourne nil si aucun chemin n'existe.
+  #
+  # @param graph [Hash{Object => Set<Object>}] graphe
+  # @param start [Object] noeud de depart
+  # @param goal [Object] noeud d'arrivee
+  # @param rule [Proc] (noeud, chemin) -> Boolean
+  # @return [Array<Array<Object>>, nil] liste des chemins, ou nil
+  def self.all_paths(graph, start, goal, rule: ->(node, path) { !path.include?(node) })
+    results = []
+    path = [start]
+    walk = lambda do |node|
+      if node == goal
+        results << path.dup
+        return
+      end
+      graph[node].each do |neighbor|
+        next unless rule.call(neighbor, path)
+        path << neighbor
+        walk.call(neighbor)
+        path.pop
+      end
+    end
+    walk.call(start)
+    results.empty? ? nil : results
+  end
+
   # Trouve la plus grande clique du graphe (Bron-Kerbosch avec pivot).
   # Retourne la liste des noeuds formant la clique maximum trouvée.
   #
