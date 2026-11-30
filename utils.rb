@@ -134,6 +134,21 @@ module Utils
     read_lines(path).map(&:chars)
   end
 
+  # Lit un fichier comme une matrice d'entiers.
+  #
+  # @param path [String] chemin du fichier
+  # @return [Array<Array<Int>>] matrice d'entiers
+  #
+  # @example
+  #   # fichier :
+  #   #  123
+  #   #  456
+  #   Utils.read_matrix("grid.txt")
+  #   # => [[1,2,3], [4,5,6]]
+  def self.read_int_matrix(path)
+    read_matrix(path).map {|array| array.map(&:to_i)}
+  end
+
   # Transpose une grille (inverse lignes et colonnes)
   # Utile pour transformer des données verticales en horizontales ou vice-versa
   #
