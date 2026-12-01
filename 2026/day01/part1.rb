@@ -7,9 +7,9 @@ Utils.time {
   DAY = 1
   LEVEL = 1
 
-  input = Utils.read_lines('day01-input.txt')
-  sum = 0
-
-  #cookie = Utils.get_cookie
-  #Utils.submit_answer(YEAR, DAY, LEVEL, sum, cookie)
+  input = Utils.read_numbers('day01-input.txt')
+  sum = input.tally.max_by(3) { |_, count| count }.map(&:first).reduce(:*)
+  puts sum
+  cookie = Utils.get_cookie
+  Utils.submit_answer(YEAR, DAY, LEVEL, sum, cookie)
 }
