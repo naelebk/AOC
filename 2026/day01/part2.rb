@@ -13,3 +13,4 @@ Utils.time {
   cookie = Utils.get_cookie
   Utils.submit_answer(YEAR, DAY, LEVEL, sum, cookie)
 }
+# Execution: 0.000334635 secondes
