@@ -821,12 +821,9 @@ module Utils
   #   Utils.find_all_in_grid(10, grid)
   #   # => nil
   def self.find_all_in_grid(value, grid)
-    found = []
-    grid.each_with_index do |row, y|
-      x = row.index(value)
-      found.push([y, x]) if x
+    grid.each_with_index.flat_map do |row, y|
+      row.each_index.select { |x| row[x] == value }.map { |x| [y, x] }
     end
-    found.empty? ? nil : found
   end
 
   # Recherche un nombre à partir de coordonnées x y dans un grille (grid)
