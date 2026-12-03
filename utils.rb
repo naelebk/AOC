@@ -195,6 +195,102 @@ module Utils
     ]
   end
 
+  # Décale circulairement toutes les cases d'une grille dans une direction
+  # Ce qui sort d'un côté de la grille réapparaît de l'autre côté
+  # Ne modifie pas la grille d'origine : une nouvelle grille est renvoyée
+  #
+  # @param grid [Array<Array>] la grille (tableau de lignes)
+  # @param n [Integer] le nombre de cases de décalage (positif, peut dépasser la taille de la grille)
+  # @param direction [Symbol] :right, :left, :up ou :down
+  # @return [Array<Array>] la grille décalée
+  # @raise [ArgumentError] si la direction n'est pas reconnue
+  #
+  # @example Décalage vers la droite
+  #   grid = [
+  #            [1, 2, 3],
+  #            [4, 5, 6], 
+  #            [7, 8, 9]
+  #          ]
+  #   Utils.shift_grid(grid, 1, :right)
+  #   # => [
+  #          [3, 1, 2],
+  #          [6, 4, 5],
+  #          [9, 7, 8]
+  #        ]
+  #
+  # @example Décalage vers le bas
+  #   Utils.shift_grid(grid, 1, :down)
+  #   # => [
+  #          [7, 8, 9],
+  #          [1, 2, 3],
+  #          [4, 5, 6]
+  #        ]
+  def self.shift_grid(grid, n, direction)
+    case direction
+    when :right then grid.map { |row| row.rotate(-n) }
+    when :left then grid.map { |row| row.rotate(n) }
+    when :down then grid.map(&:dup).rotate(-n)
+    when :up then grid.map(&:dup).rotate(n)
+    else raise ArgumentError, "direction inconnue : #{direction.inspect}"
+    end
+  end
+
+  # Fait tourner les anneaux concentriques d'une grille (le bord, puis la couche intérieure, ...)
+  # Chaque case avance de n positions le long de son anneau
+  # Ne modifie pas la grille d'origine : une nouvelle grille est renvoyée
+  #
+  # @param grid [Array<Array>] la grille (tableau de lignes)
+  # @param n [Integer] le nombre de positions (positif, peut dépasser le périmètre)
+  # @param direction [Symbol] :left (sens inverse des aiguilles d'une montre)
+  #   ou :right (sens des aiguilles d'une montre)
+  # @param layers [Integer, nil] le nombre de couches à faire tourner en partant
+  #   du bord (nil pour toutes)
+  # @return [Array<Array>] la grille transformée
+  # @raise [ArgumentError] si la direction n'est pas reconnue
+  #
+  # @example Rotation vers la gauche
+  #   grid = [
+  #            [1, 2, 3],
+  #            [4, 5, 6],
+  #            [7, 8, 9]
+  #          ]
+  #   Utils.rotate_rings(grid, 1, :left)
+  #   # => [
+  #          [2, 3, 6],
+  #          [1, 5, 9],
+  #          [4, 7, 8]
+  #        ]
+  #
+  # @example Rotation vers la droite
+  #   Utils.rotate_rings(grid, 1, :right)
+  #   # => [
+  #          [4, 1, 2],
+  #          [7, 5, 3],
+  #          [8, 9, 6]
+  #        ]
+  def self.rotate_rings(grid, n, direction = :left, layers: nil)
+    raise ArgumentError, "direction inconnue : #{direction.inspect}" unless %i[left right].include?(direction)
+    height,width = get_size_of_grid(grid)
+    result = grid.map(&:dup)
+    max_layers = [height, width].min / 2
+    count = layers ? [layers, max_layers].min : max_layers
+    count.times do |k|
+      top = k
+      bottom = height - 1 - k
+      left = k
+      right = width - 1 - k
+      coords = []
+      (top...bottom).each { |y| coords << [y, left] }
+      (left...right).each { |x| coords << [bottom, x] }
+      bottom.downto(top + 1) { |y| coords << [y, right] }
+      right.downto(left + 1) { |x| coords << [top, x] }
+      values = coords.map { |y, x| grid[y][x] }
+      rotated = direction == :left ? values.rotate(-n) : values.rotate(n)
+      coords.each_with_index { |(y, x), j| result[y][x] = rotated[j] }
+    end
+    result
+  end
+
   # Clone en profondeur un objet (copie complète indépendante)
   # Contrairement à .dup ou .clone, modifie la copie sans affecter l'original
   # Fonctionne avec tableaux imbriqués, hash, et objets complexes
