@@ -10,6 +10,6 @@ Utils.time {
   input = Utils.read_lines('day25-input.txt')
   sum = 0
 
-  cookie = Utils.get_cookie
-  Utils.submit_answer(YEAR, DAY, LEVEL, sum, cookie)
+  #cookie = Utils.get_cookie
+  #Utils.submit_answer(YEAR, DAY, LEVEL, sum, cookie)
 }

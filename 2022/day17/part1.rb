@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# part1.rb
+# part2.rb
 require_relative '../../utils.rb'
 
 SHAPES = [
@@ -23,16 +23,21 @@ end
 Utils.time {
   YEAR = 2022
   DAY = 17
-  LEVEL = 1
+  LEVEL = 2
   WIDTH = 7
-  ROCKS = YEAR
+  ROCKS = 2022
 
   input = Utils.read_lines('day17-input.txt').first.chars
   chamber = Set.new
   height = 0
   wind_index = 0
+  tops = Array.new(WIDTH, 0)
+  seen = {}
+  heights = []
+  extra = 0
+  rocks = 0
 
-  ROCKS.times do |rocks|
+  while rocks < ROCKS
     shape = SHAPES[rocks % SHAPES.size]
     x = 2
     y = height + 3
@@ -45,12 +50,28 @@ Utils.time {
     end
     shape.each do |sx, sy|
       chamber << [x + sx, y + sy]
+      tops[x + sx] = [tops[x + sx], y + sy + 1].max
       height = [height, y + sy + 1].max
     end
-  end
-  puts height
+    rocks += 1
+    heights << height
+    next if extra > 0
 
+    key = [rocks % SHAPES.size, wind_index, tops.map { |t| height - t }]
+    if seen.key?(key)
+      start = seen[key]
+      period = rocks - start
+      gain = height - heights[start - 1]
+      cycles = (ROCKS - rocks) / period
+      extra = cycles * gain
+      rocks += cycles * period
+    else
+      seen[key] = rocks
+    end
+  end
+  sum = height + extra
+  puts sum
   cookie = Utils.get_cookie
-  Utils.submit_answer(YEAR, DAY, LEVEL, height, cookie)
+  Utils.submit_answer(YEAR, DAY, LEVEL, height + extra, cookie)
 }
-# Execution: 0.453592124 secondes
+# Execution: 0.039251887 secondes
