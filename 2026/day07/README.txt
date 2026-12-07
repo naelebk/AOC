@@ -37,6 +37,7 @@ So, in this example, the SHOVEL is at 10185,13797.
 
 As he hands you the document from the inside of his hat, the Elf warns you to be careful; there are a lot of extra unrelated instructions in there for non-shovel things. What are the coordinates of the SHOVEL?
 
+Your puzzle answer was 11063,10112.
 --- Part Two ---
 
 The Elves excitedly locate the shovel under a pile of excellent metamorphic rocks! Unfortunately, there's another problem.
