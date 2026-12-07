@@ -36,7 +36,7 @@ Utils.time {
   x,y=pts["X"]
   res = "#{model[x]},#{model[y]}"
   puts res
-  # cookie = Utils.get_cookie
-  # Utils.submit_answer(YEAR, DAY, LEVEL, res, cookie)
+  cookie = Utils.get_cookie
+  Utils.submit_answer(YEAR, DAY, LEVEL, res, cookie)
 }
 # Execution: 0.060494759 secondes
