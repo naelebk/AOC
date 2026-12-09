@@ -52,7 +52,6 @@ module Utils
     line.scan(/-?\d+/).map(&:to_i)
   end
 
-
   # Lit un fichier et convertit en entiers.
   #
   # @param path [String] chemin du fichier
@@ -975,10 +974,30 @@ module Utils
   # @return [False] sinon
   #
   # @example
-  #   Utils.is_digit("3")
+  #   Utils.is_single_digit("3")
   #   # => true
-  def self.is_digit?(ch)
-    ch.match?(/\A\d\z/)
+  #   Utils.is_single_digit("33")
+  #   # => false
+  def self.is_single_digit?(ch)
+    ch.match?(/\A-?\d{1}\z/)
+  end
+
+  # Détermine si un caractère passé est un nombre/chiffre.
+  #
+  # @param char [String] la chaîne à essayer
+  # @return [Boolean] true si nombre, false sinon
+  #
+  # @example
+  # Utils.is_digit?('1') => true
+  # Utils.is_digit?('-1') => true
+  # Utils.is_digit?('z') => false
+  # Utils.is_digit?('-1') => true
+  # Utils.is_digit?('1z') => false
+  def self.is_digit?(char)
+    return char.finite? if char.is_a?(Float)
+    return true if char.is_a?(Integer)
+    return false unless char.is_a?(String)
+    char.strip.match?(/\A[+-]?\d+\z/)
   end
 
   # Convertit un entier en binaire (avec padding optionnel).
