@@ -72,7 +72,7 @@ def distances_to_shelters(grid,moves,width,height)
       n = moves[c][d]
       next if n == c || dist[n] != Float::INFINITY
       dist[n]=dist[c]+ 1
-      queue<<n
+      queue << n
     end
   end
   dist
