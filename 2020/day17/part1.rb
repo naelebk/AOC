@@ -7,7 +7,9 @@ Utils.time {
   DAY = 17
   LEVEL = 1
 
-  input = Utils.read_lines('day17-input.txt')
+  grid = Utils.read_matrix('day17-sample-input.txt')
+  height,width = Utils.get_size_of_grid(grid)
+  
   sum = 0
 
   #cookie = Utils.get_cookie
