@@ -7,9 +7,11 @@ Utils.time {
   DAY = 11
   LEVEL = 1
 
-  input = Utils.read_lines('day11-input.txt')
-  sum = 0
-
-  #cookie = Utils.get_cookie
-  #Utils.submit_answer(YEAR, DAY, LEVEL, sum, cookie)
+  acc = 2026
+  # c'est presque de la triche mdrrrr mais je joue le temps à fond :)
+  Utils.read_lines('day11-input.txt').reject(&:empty?).each {|line|eval(line)}
+  puts acc
+  cookie = Utils.get_cookie
+  Utils.submit_answer(YEAR, DAY, LEVEL, acc, cookie)
 }
+# Execution: 0.000652927 secondes
