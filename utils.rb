@@ -780,6 +780,33 @@ module Utils
     string.chars.rotate(n).join
   end
 
+  # Détermine si une string passée en paramètre est un caractère
+  #
+  # @param lookAhead [String]
+  # @return [Boolean]
+  # @example
+  #   Utils.letter?('a') => true
+  #   Utils.letter?('1') => false 
+  def self.letter?(lookAhead)
+    lookAhead.match?(/[[:alpha:]]/)
+  end
+
+  # Détermine la position dans l'alphabet d'un caractère
+  #
+  # @param lookAhead [String]
+  # @return [Integer] la position correspondante
+  # @return nil si le paramètre n'est pas une lettre
+  # @example
+  #   Utils.get_position_in_alphabet?('a') => 1
+  #   Utils.get_position_in_alphabet?('z') => 26
+  #   Utils.get_position_in_alphabet?('m') => 13
+  #   Utils.get_position_in_alphabet?('M') => 13
+  #   Utils.get_position_in_alphabet?('1') => nil
+  def self.get_position_in_alphabet(char)
+    return nil unless letter?(char)
+    char.downcase.ord - 97 + 1
+  end
+
   #################################
   # Grilles & Coordonnées
   #################################
